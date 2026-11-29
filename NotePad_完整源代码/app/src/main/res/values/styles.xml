@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme.Light" parent="android:style/Theme.Material.Light">
+        <item name="android:colorPrimary">@color/primary</item>
+        <item name="android:colorPrimaryDark">@color/primary_dark</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:windowBackground">@color/bg_light</item>
+        <item name="android:textColorPrimary">@color/text_primary_light</item>
+        <item name="android:textColorSecondary">@color/muted_light</item>
+        <item name="cardBackground">@color/card_light</item>
+        <item name="chipBackground">@color/chip_light</item>
+        <item name="editorBackground">@color/editor_light</item>
+        <item name="mutedText">@color/muted_light</item>
+        <item name="listDivider">@color/divider_light</item>
+    </style>
+
+    <style name="AppTheme.Dark" parent="android:style/Theme.Material">
+        <item name="android:colorPrimary">@color/primary</item>
+        <item name="android:colorPrimaryDark">@color/primary_dark</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:windowBackground">@color/bg_dark</item>
+        <item name="android:textColorPrimary">@color/card_light</item>
+        <item name="android:textColorSecondary">@color/muted_dark</item>
+        <item name="cardBackground">@color/card_dark</item>
+        <item name="chipBackground">@color/chip_dark</item>
+        <item name="editorBackground">@color/editor_dark</item>
+        <item name="mutedText">@color/muted_dark</item>
+        <item name="listDivider">@color/divider_dark</item>
+    </style>
+</resources>

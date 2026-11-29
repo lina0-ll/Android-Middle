@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="cardBackground" format="color" />
+    <attr name="chipBackground" format="color" />
+    <attr name="editorBackground" format="color" />
+    <attr name="mutedText" format="color" />
+    <attr name="listDivider" format="color" />
+</resources>
