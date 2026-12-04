@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/35775698/README.md)
+[README.md](https://github.com/user-attachments/files/35858300/README.md)
 # NotePad 记事本应用
 
 > 移动软件开发期中实验项目 —— 基于 Android 官方 NotePad 示例工程的二次开发
@@ -87,6 +87,12 @@
 | 时间戳显示 | 每条笔记显示修改时间，格式 `yyyy-MM-dd HH:mm`，默认按修改时间降序 | `noteslist_item.xml` 增加时间 TextView；`NotesList.java` 的 `ViewBinder` 调用 `NoteUiUtils.formatTimestamp()` 格式化 `modified` 列 |
 | 内容搜索 | 输入即过滤，同时匹配标题与正文；对 `%`、`_` 等 LIKE 通配符转义；无结果显示空状态提示 | `WHERE (title LIKE ? ESCAPE '\' OR note LIKE ? ESCAPE '\')`，参数由 `NoteUiUtils.buildSearchArgs()` 生成 |
 
+> **【截图占位 S1】搜索无结果的空状态提示**（待补拍）
+> - **建议文件**：`docs/images/07_搜索无结果.png`
+> - **应展示的界面**：主界面，搜索框内为无匹配关键词（如 `zzz`），标题栏计数 `Notes (0)`，列表区域居中显示空状态文案 `没有匹配的笔记，点击“新建笔记”开始记录`。
+> - **操作流程**：打开主界面 → 在搜索框输入不存在的关键词 → 观察列表实时过滤 → 清空搜索框。
+> - **预期效果**：笔记卡片全部隐藏、空状态 TextView 居中显示、计数归零；清空关键词后三条笔记恢复，证明过滤条件与空状态联动正确。
+
 ### 3.2 扩展功能
 
 | 扩展功能 | 说明 | 实现要点 |
@@ -98,6 +104,12 @@
 | 界面美化 | 卡片化列表、圆角背景、分类标签 chip、带横线编辑器 | `drawable/note_card_bg.xml`、`note_chip_bg.xml`、`note_editor_bg.xml` 及重写布局文件 |
 
 以上五项均超过实验"至少两项"的要求。
+
+> **【截图占位 S2】JSON 备份的导出与导入**（待补拍）
+> - **建议文件**：`docs/images/08_导出分享.png`、`docs/images/09_导入恢复.png`
+> - **应展示的界面**：① 点击「导出」后弹出的系统分享选择器（`分享笔记备份`）及生成的 `notepad-backup-yyyyMMdd-HHmmss.json`；② 点击「导入」后的文件选择器、导入完成时的 Toast `已导入 N 条笔记` 与刷新后的笔记列表。
+> - **操作流程**：主界面 → 点击「导出」→ 选择分享方式并保存 JSON → 返回主界面 → 点击「导入」→ 选择该 JSON 文件 → 观察列表变化。
+> - **预期效果**：导出的 JSON 每条包含 `_id/title/note/created/modified/category` 六个字段；导入后按 `_id` 是否已存在执行 update 或 insert，笔记内容与数量恢复，Toast 显示导入条数；选择无效文件时提示 `导入失败，请选择有效的 JSON 备份`。
 
 ---
 
@@ -189,6 +201,18 @@ adb shell am start -n com.example.android.notepad/.NotesList
 6. 点击"导出"将笔记备份为 JSON 并通过系统分享；点击"导入"选择 JSON 文件恢复笔记；
 7. 长按笔记条目可打开、复制或删除。
 
+> **【截图占位 S3】新建笔记与分类保存**（待补拍）
+> - **建议文件**：`docs/images/10_新建笔记.png`
+> - **应展示的界面**：点击 `NEW NOTE` 后进入的空编辑器（`笔记分类` 下拉默认「未分类」、正文输入区为空），输入正文并选择分类（如「学习」）后的编辑状态，以及保存后主界面新增的笔记卡片。
+> - **操作流程**：主界面 → 点击 `NEW NOTE` → 在编辑器选择分类 → 输入标题与正文 → 点击 `Save` → 返回主界面。
+> - **预期效果**：新笔记出现在列表首位（默认按修改时间降序），标题取正文首行，分类标签显示「学习」，修改时间为当前时间，计数由 `Notes (3)` 变为 `Notes (4)`；撤销时分类与正文一并还原。
+
+> **【截图占位 S4】长按笔记的上下文菜单**（待补拍）
+> - **建议文件**：`docs/images/11_长按菜单.png`
+> - **应展示的界面**：长按某条笔记卡片后弹出的上下文菜单，菜单标题为该笔记标题，菜单项为 `Open`、`Copy`、`Delete`。
+> - **操作流程**：主界面 → 长按任意笔记条目 → 查看弹出菜单 → 分别选择 `Open`（进入编辑器）、`Copy`（复制 URI 到剪贴板）、`Delete`（删除并刷新列表）。
+> - **预期效果**：`Open` 打开对应笔记；`Copy` 将该笔记 content URI 写入剪贴板，菜单 `Paste` 项随之可用；`Delete` 移除该条笔记，列表与计数同步刷新。
+
 ---
 
 ## 六、测试与验证
@@ -219,6 +243,12 @@ adb shell am start -n com.example.android.notepad/.NotesList
 | `主界面控件.xml` | 主界面全部控件与文字 |
 | `笔记列表_时间戳.xml` | 三条笔记的时间戳渲染与排序 |
 | `搜索milk结果.xml` | 搜索过滤后的界面状态 |
+
+> **【截图占位 S5】编译、单元测试与实机验证结果**（待补拍）
+> - **建议文件**：`docs/images/12_编译与测试.png`、`docs/images/13_安装与启动.png`
+> - **应展示的界面**：`./gradlew assembleDebug` 与 `./gradlew testDebugUnitTest` 的 `BUILD SUCCESSFUL` 输出、`NoteUiUtilsTest` 断言全绿的测试报告，以及终端中 `adb install -r` 返回 `Success`、`am start` 启动 `.NotesList` 的输出与 `content query` 返回的三行笔记数据。
+> - **操作流程**：在项目根目录执行编译 → 执行单元测试 → 启动 AVD → 安装并启动 APK → 用 `content query` 查询数据 → 用 `uiautomator dump` 导出界面层级。
+> - **预期效果**：编译产出已签名 `app-debug.apk`；12 项 JVM 断言全部通过；安装返回 `Success`、当前 Activity 为 `.NotesList`；查询结果含三条笔记及其 `modified` 时间戳，与 `docs/evidence/` 中三份 XML 证据一致。
 
 ---
 
